@@ -4,271 +4,36 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BudgetFlow — Gestion de dépenses</title>
   <style>
-    :root{--bg:#0f1117;--surface:#181c29;--card:#20263a;--line:#303953;--text:#edf0ff;--muted:#99a1c1;--blue:#6d8fff;--green:#4ade80;--red:#ff7272;--yellow:#fbbf24;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top left,#30306d,transparent 42%),var(--bg)}.auth-box{width:min(430px,100%);padding:30px;background:var(--card);border:1px solid var(--line);border-radius:18px}.logo{font:italic 30px Georgia;color:var(--blue);margin:0 0 8px}.muted{color:var(--muted);font-size:.88rem}.field{display:grid;gap:6px;margin:14px 0}.field label,.label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:bold;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface);color:var(--text)}.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 14px;font-weight:bold}.btn.full{width:100%;margin-top:8px}.btn.gray{background:transparent;border:1px solid var(--line)}.btn.red{background:#522b38;color:#ffabb0}.link{border:0;background:none;color:var(--blue);padding:0}.app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.sidebar{padding:24px 13px;background:var(--surface);border-right:1px solid var(--line)}.menu{display:grid;gap:5px;margin-top:35px}.menu button{color:var(--muted);background:transparent;border:0;border-radius:8px;text-align:left;padding:11px}.menu button.active,.menu button:hover{background:#6d8fff20;color:var(--blue)}.menu .logout{margin-top:16px;color:#ff9ca2}.main{max-width:1450px;width:100%;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:25px}.top h1{margin:0;font:28px Georgia}.user{display:flex;align-items:center;gap:10px}.avatar{height:38px;width:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:white;font-weight:bold;object-fit:cover}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(5,1fr);margin-bottom:18px}.two{grid-template-columns:1fr 1fr;margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px}.kpi{border-top:3px solid var(--blue)}.kpi.red{border-color:var(--red)}.kpi.green{border-color:var(--green)}.kpi.yellow{border-color:var(--yellow)}.value{font:600 20px monospace;margin-top:9px}.card h2{margin:0 0 16px;color:var(--muted);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}.toolbar{display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap}.toolbar input,.toolbar select{flex:1;min-width:150px}.toolbar .btn{flex:0}.quick-form{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:10px;align-items:end}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.85rem}th{text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:0 7px 9px}td{padding:11px 7px;border-top:1px solid #30395380}.income{color:var(--green);font-family:monospace;font-weight:bold}.expense{color:var(--red);font-family:monospace;font-weight:bold}.badge{padding:4px 8px;border-radius:20px;font-size:.72rem;white-space:nowrap}.empty{text-align:center;padding:25px;color:var(--muted)}.modal{position:fixed;inset:0;background:#050711ba;display:grid;place-items:center;padding:15px;z-index:5}.modalbox{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--card);padding:22px;border:1px solid var(--line);border-radius:14px}.modalhead,.actions,.budgethead{display:flex;justify-content:space-between;align-items:center;gap:10px}.modalhead h2{margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.actions{justify-content:flex-end;margin-top:16px}.budget{margin:20px 0}.progress{height:8px;border-radius:9px;background:var(--surface);overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--blue)}.chart{height:160px;display:flex;align-items:end;gap:10px}.chart div{height:100%;display:flex;flex:1;flex-direction:column;justify-content:end;align-items:center;gap:7px}.chart i{width:100%;background:var(--blue);border-radius:5px 5px 0 0}.chart small{color:var(--muted)}.cats{display:grid;gap:10px}.cats div{display:grid;grid-template-columns:100px 1fr 60px;gap:8px;align-items:center;font-size:.8rem}.cats i{height:8px;background:var(--blue);border-radius:8px}#toast{position:fixed;right:20px;bottom:20px;background:var(--green);color:#082311;font-weight:bold;padding:12px 16px;border-radius:8px;transform:translateY(80px);transition:.25s;z-index:9}#toast.show{transform:translateY(0)}
-    @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:3;padding:9px;border-right:0;border-bottom:1px solid var(--line)}.sidebar .logo{display:none}.menu{display:flex;overflow:auto;margin:0}.menu button{white-space:nowrap}.menu .logout{margin:0}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.quick-form{grid-template-columns:1fr 1fr}}@media(max-width:520px){.main{padding:16px}.kpis{grid-template-columns:1fr}.formgrid,.quick-form{grid-template-columns:1fr}.full{grid-column:auto}.user span{display:none}}
+    :root{--bg:#0f1117;--surface:#181c29;--card:#20263a;--line:#303953;--text:#edf0ff;--muted:#99a1c1;--blue:#6d8fff;--green:#4ade80;--red:#ff7272;--yellow:#fbbf24;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top left,#30306d,transparent 42%),var(--bg)}.auth-box{width:min(430px,100%);padding:30px;background:var(--card);border:1px solid var(--line);border-radius:18px}.logo{font:italic 30px Georgia;color:var(--blue);margin:0 0 8px}.muted{color:var(--muted);font-size:.88rem}.field{display:grid;gap:6px;margin:14px 0}.field label,.label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:bold;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface);color:var(--text)}.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 14px;font-weight:bold}.btn.full{width:100%;margin-top:8px}.btn.gray{background:transparent;border:1px solid var(--line)}.btn.red{background:#522b38;color:#ffabb0}.link{border:0;background:none;color:var(--blue);padding:0}.app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.sidebar{padding:24px 13px;background:var(--surface);border-right:1px solid var(--line)}.menu{display:grid;gap:5px;margin-top:35px}.menu button{color:var(--muted);background:transparent;border:0;border-radius:8px;text-align:left;padding:11px}.menu button.active,.menu button:hover{background:#6d8fff20;color:var(--blue)}.menu .logout{margin-top:16px;color:#ff9ca2}.main{max-width:1450px;width:100%;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:25px}.top h1{margin:0;font:28px Georgia}.user{display:flex;align-items:center;gap:10px}.avatar{height:38px;width:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:white;font-weight:bold;object-fit:cover}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(5,1fr);margin-bottom:18px}.two{grid-template-columns:1fr 1fr;margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px}.kpi{border-top:3px solid var(--blue)}.kpi.red{border-color:var(--red)}.kpi.green{border-color:var(--green)}.kpi.yellow{border-color:var(--yellow)}.value{font:600 20px monospace;margin-top:9px}.card h2{margin:0 0 16px;color:var(--muted);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}.toolbar{display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap}.toolbar input,.toolbar select{flex:1;min-width:150px}.toolbar .btn{flex:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.85rem}th{text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:0 7px 9px}td{padding:11px 7px;border-top:1px solid #30395380}.income{color:var(--green);font-family:monospace;font-weight:bold}.expense{color:var(--red);font-family:monospace;font-weight:bold}.badge{padding:4px 8px;border-radius:20px;font-size:.72rem;white-space:nowrap}.empty{text-align:center;padding:25px;color:var(--muted)}.modal{position:fixed;inset:0;background:#050711ba;display:grid;place-items:center;padding:15px;z-index:5}.modalbox{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--card);padding:22px;border:1px solid var(--line);border-radius:14px}.modalhead,.actions,.budgethead{display:flex;justify-content:space-between;align-items:center;gap:10px}.modalhead h2{margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.actions{justify-content:flex-end;margin-top:16px}.budget{margin:20px 0}.progress{height:8px;border-radius:9px;background:var(--surface);overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--blue)}.chart{height:160px;display:flex;align-items:end;gap:10px}.chart div{height:100%;display:flex;flex:1;flex-direction:column;justify-content:end;align-items:center;gap:7px}.chart i{width:100%;background:var(--blue);border-radius:5px 5px 0 0}.chart small{color:var(--muted)}.cats{display:grid;gap:10px}.cats div{display:grid;grid-template-columns:100px 1fr 60px;gap:8px;align-items:center;font-size:.8rem}.cats i{height:8px;background:var(--blue);border-radius:8px}#toast{position:fixed;right:20px;bottom:20px;background:var(--green);color:#082311;font-weight:bold;padding:12px 16px;border-radius:8px;transform:translateY(80px);transition:.25s;z-index:9}#toast.show{transform:translateY(0)}
+    @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:3;padding:9px;border-right:0;border-bottom:1px solid var(--line)}.sidebar .logo{display:none}.menu{display:flex;overflow:auto;margin:0}.menu button{white-space:nowrap}.menu .logout{margin:0}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:520px){.main{padding:16px}.kpis{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.user span{display:none}}
   </style>
 </head>
 <body><div id="app"></div><div id="toast"></div>
 <script>
-const KEY='budgetflow-simple-v2', CATS=['Alimentation','Transport','Logement','Éducation','Santé','Loisirs','Shopping','Abonnements','Salaire','Autres'], COLORS={Alimentation:'#6d8fff',Transport:'#a78bfa',Logement:'#4ade80',Éducation:'#34d399',Santé:'#fbbf24',Loisirs:'#f472b6',Shopping:'#fb923c',Abonnements:'#22d3ee',Salaire:'#4ade80',Autres:'#94a3b8'}, ICONS={Alimentation:'🛒',Transport:'🚗',Logement:'🏠',Éducation:'📚',Santé:'🏥',Loisirs:'🎉',Shopping:'🛍️',Abonnements:'🔁',Salaire:'💼',Autres:'📦'};
-let db=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('budgetflow-simple-v1')||'{"users":[],"current":null}'), page='dashboard', modal='';
-const $=s=>document.querySelector(s), id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2), save=()=>localStorage.setItem(KEY,JSON.stringify(db)), user=()=>db.users.find(x=>x.id===db.current), userTransactions=()=>user()?.transactions||[], userBudgets=()=>user()?.budgets||[], money=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA', esc=s=>String(s||'').replace(/[&<>'"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[x])), today=()=>new Date().toISOString().slice(0,10);
-
-function migrate(){
-  db.users??=[];
-  if(db.transactions||db.budgets){
-    let owner=db.users.find(u=>u.id===db.current)||db.users[0];
-    if(owner){
-      owner.transactions??=db.transactions||[];
-      owner.budgets??=db.budgets||[];
-    }
-    delete db.transactions;
-    delete db.budgets;
-  }
-  db.users.forEach(u=>{
-    u.transactions??=[];
-    u.budgets??=[];
-  });
-  save();
-}
-migrate();
-
-function notify(s){
-  $('#toast').textContent=s;
-  $('#toast').classList.add('show');
-  setTimeout(()=>$('#toast').classList.remove('show'),2300);
-}
-
-function auth(){
-  $('#app').innerHTML=`<main class="auth"><section class="auth-box"><h1 class="logo">BudgetFlow</h1><p class="muted">Votre gestionnaire de dépenses, simple et local.</p><form id="authform"><div class="field signup"><label>Nom complet</label><input name="name" required></div><div class="field"><label>E-mail</label><input type="email" name="email" required></div><div class="field"><label>Mot de passe</label><input type="password" name="password" minlength="4" required></div><button class="btn full">Créer mon compte</button></form><p class="muted" id="switch">Déjà inscrit ? <button class="link" onclick="toggleAuth()">Se connecter</button></p></section></main>`;
-}
-
-function toggleAuth(){
-  let login=$('.auth-box').classList.toggle('login');
-  $('.signup').style.display=login?'none':'';
-  $('[name=name]').required=!login;
-  $('.btn.full').textContent=login?'Se connecter':'Créer mon compte';
-  $('#switch').innerHTML=login
-    ?'Pas encore de compte ? <button class="link" onclick="toggleAuth()">Créer un compte</button>'
-    :'Déjà inscrit ? <button class="link" onclick="toggleAuth()">Se connecter</button>';
-}
-
-function stats(){
-  let income=0,spending=0;
-  userTransactions().forEach(t=>t.type==='revenu'?income+=+t.amount:spending+=+t.amount);
-  return{
-    income,
-    spending,
-    balance:income-spending,
-    limit:userBudgets().reduce((a,b)=>a+(+b.limit),0)
-  };
-}
-
-function nav(){
-  return [['dashboard','▦','Tableau de bord'],['transactions','▤','Transactions'],['budgets','◎','Budget'],['statistics','↗','Statistiques'],['profile','◉','Profil'],['settings','⚙','Paramètres']]
-    .map(x=>`<button class="${page===x[0]?'active':''}" onclick="go('${x[0]}')">${x[1]} &nbsp;${x[2]}</button>`).join('');
-}
-
-function shell(content,title){
-  let u=user(),pic=u.photo?`<img class="avatar" src="${u.photo}">`:`<span class="avatar">${esc(u.name[0].toUpperCase())}</span>`;
-  $('#app').innerHTML=`<div class="app"><aside class="sidebar"><h1 class="logo">BudgetFlow</h1><nav class="menu">${nav()}<button class="logout" onclick="logout()">↪ &nbsp;Déconnexion</button></nav></aside><main class="main"><header class="top"><div><h1>${title}</h1><p class="muted">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><div class="user">${pic}<span>${esc(u.name)}</span></div></header>${content}</main></div>${modal}`;
-}
-
-function rows(list,actions=false){
-  return list.map(t=>`<tr><td>${new Date(t.date+'T12:00').toLocaleDateString('fr-FR')}</td><td><b>${esc(t.label)}</b><br><small class="muted">${esc(t.description)}</small></td><td><span class="badge" style="background:${COLORS[t.category]}22;color:${COLORS[t.category]}">${ICONS[t.category]} ${t.category}</span></td><td class="${t.type==='revenu'?'income':'expense'}">${t.type==='revenu'?'+':'−'} ${money(t.amount)}</td>${actions?`<td><button class="btn gray" onclick="openTrans('${t.id}')">Modifier</button> <button class="btn red" onclick="deleteTrans('${t.id}')">Supprimer</button></td>`:''}</tr>`).join('')
-  ||'<tr><td colspan="5" class="empty">Aucune transaction.</td></tr>';
-}
-
-function categoryTotals(){
-  return userTransactions().filter(t=>t.type==='depense').reduce((o,t)=>(o[t.category]=(o[t.category]||0)+(+t.amount),o),{});
-}
-
-function bar(){
-  let months=[],d=new Date();
-  for(let i=5;i>=0;i--){
-    let x=new Date(d.getFullYear(),d.getMonth()-i,1),key=x.toISOString().slice(0,7);
-    months.push([key,x.toLocaleDateString('fr-FR',{month:'short'})]);
-  }
-  let vs=months.map(x=>userTransactions().filter(t=>t.type==='depense'&&t.date.startsWith(x[0])).reduce((n,t)=>n+(+t.amount),0)),max=Math.max(...vs,1);
-  return `<div class="chart">${months.map((m,i)=>`<div><i title="${money(vs[i])}" style="height:${Math.max(4,vs[i]/max*100)}%"></i><small>${m[1]}</small></div>`).join('')}</div>`;
-}
-
-function categoriesChart(){
-  let a=categoryTotals(),tot=Object.values(a).reduce((x,y)=>x+y,0)||1;
-  return `<div class="cats">${Object.entries(a).sort((x,y)=>y[1]-x[1]).map(([c,v])=>`<div><span>${ICONS[c]} ${c}</span><i style="width:${v/tot*100}%;background:${COLORS[c]}"></i><b>${Math.round(v/tot*100)}%</b></div>`).join('')||'<p class="empty">Pas encore de dépenses.</p>'}</div>`;
-}
-
-function dashboard(){
-  let s=stats(),recent=[...userTransactions()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
-  shell(`<section class="grid kpis"><article class="card kpi"><span class="label">Budget total</span><div class="value">${money(s.limit)}</div></article><article class="card kpi red"><span class="label">Dépenses</span><div class="value">${money(s.spending)}</div></article><article class="card kpi green"><span class="label">Revenus</span><div class="value">${money(s.income)}</div></article><article class="card kpi yellow"><span class="label">Solde disponible</span><div class="value">${money(s.balance)}</div></article><article class="card kpi"><span class="label">Budget restant</span><div class="value">${money(Math.max(0,s.limit-s.spending))}</div></article></section><article class="card" style="margin-bottom:18px"><h2>Saisie rapide d’une transaction</h2><form id="quickTransaction" class="quick-form"><div class="field"><label>Libellé</label><input name="label" placeholder="Ex. Courses" required></div><div class="field"><label>Montant (FCFA)</label><input name="amount" type="number" min="1" required></div><div class="field"><label>Type</label><select name="type"><option value="depense">Dépense</option><option value="revenu">Revenu</option></select></div><div class="field"><label>Catégorie</label><select name="category">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><button class="btn">Ajouter</button></form></article><section class="grid two"><article class="card"><h2>Dépenses dans le temps</h2>${bar()}</article><article class="card"><h2>Dépenses par catégorie</h2>${categoriesChart()}</article></section><article class="card"><h2>Dernières transactions</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th></tr></thead><tbody>${rows(recent)}</tbody></table></div></article>`,'Bonjour '+esc(user().name)+' 👋');
-}
-
-function transactions(){
-  shell(`<div class="toolbar"><input id="search" oninput="filterTrans()" placeholder="Rechercher…"><select id="catfilter" onchange="filterTrans()"><option value="">Toutes catégories</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><select id="sort" onchange="filterTrans()"><option value="date">Trier par date</option><option value="amount">Trier par montant</option></select><button class="btn" onclick="openTrans()">+ Ajouter</button></div><article class="card"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th><th></th></tr></thead><tbody id="transbody">${rows([...userTransactions()].sort((a,b)=>b.date.localeCompare(a.date)),true)}</tbody></table></div></article>`,'Transactions');
-}
-
-function filterTrans(){
-  let q=$('#search').value.toLowerCase(),c=$('#catfilter').value,sort=$('#sort').value,arr=userTransactions().filter(t=>t.label.toLowerCase().includes(q)&&(!c||t.category===c));
-  arr.sort((a,b)=>sort==='amount'?b.amount-a.amount:b.date.localeCompare(a.date));
-  $('#transbody').innerHTML=rows(arr,true);
-}
-
-function budgets(){
-  let s=stats();
-  shell(`<div class="toolbar"><span></span><button class="btn" onclick="openBudget()">+ Créer un budget</button></div><section class="grid two"><article class="card"><h2>Vue d’ensemble</h2><div class="value">${money(s.limit)}</div><p class="muted">Limite totale définie</p><p>Dépenses : <b>${money(s.spending)}</b></p></article><article class="card"><h2>Suivi des budgets</h2>${userBudgets().map(b=>{let p=s.spending/b.limit*100;return `<div class="budget"><div class="budgethead"><b>${esc(b.name)}</b><span>${money(s.spending)} / ${money(b.limit)}</span></div><div class="progress"><i style="width:${Math.min(100,p)}%;background:${p>100?'var(--red)':p>=80?'var(--yellow)':'var(--blue)'}"></i></div><small class="muted">${p.toFixed(0)}% utilisé · ${money(Math.max(0,b.limit-s.spending))} restant</small><div class="actions"><button class="link" onclick="openBudget('${b.id}')">Modifier</button><button class="link" onclick="deleteBudget('${b.id}')">Supprimer</button></div></div>`}).join('')||'<p class="empty">Aucun budget défini.</p>'}</article></section>`,'Mes budgets');
-}
-
-function statistics(){
-  let s=stats(),a=categoryTotals();
-  shell(`<section class="grid kpis"><article class="card kpi green"><span class="label">Revenus</span><div class="value">${money(s.income)}</div></article><article class="card kpi red"><span class="label">Dépenses</span><div class="value">${money(s.spending)}</div></article><article class="card kpi yellow"><span class="label">Budget utilisé</span><div class="value">${s.limit?(s.spending/s.limit*100).toFixed(1):0}%</div></article></section><section class="grid two"><article class="card"><h2>Évolution des dépenses</h2>${bar()}</article><article class="card"><h2>Répartition par catégorie</h2>${categoriesChart()}</article></section><article class="card"><h2>Catégories les plus dépensières</h2><table><thead><tr><th>Catégorie</th><th>Total</th><th>Part</th></tr></thead><tbody>${Object.entries(a).sort((x,y)=>y[1]-x[1]).map(([c,v])=>`<tr><td>${ICONS[c]} ${c}</td><td class="expense">${money(v)}</td><td>${(v/(s.spending||1)*100).toFixed(1)}%</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Aucune donnée.</td></tr>'}</tbody></table></article>`,'Statistiques financières');
-}
-
-function profile(){
-  let u=user();
-  shell(`<section class="card" style="max-width:680px"><h2>Informations personnelles</h2><form id="profileform" class="formgrid"><div class="field full"><label>Photo de profil</label><input type="file" id="photo" accept="image/*"></div><div class="field"><label>Nom</label><input name="name" value="${esc(u.name)}" required></div><div class="field"><label>E-mail</label><input name="email" type="email" value="${esc(u.email)}" required></div><div class="field"><label>Téléphone</label><input name="phone" value="${esc(u.phone||'')}"></div><div class="field"><label>Date de naissance</label><input name="birth" type="date" value="${esc(u.birth||'')}"></div><div class="actions full"><button class="btn">Enregistrer</button></div></form></section>`,'Mon profil');
-}
-
-function settings(){
-  shell(`<section class="card" style="max-width:680px"><h2>Modifier le mot de passe</h2><form id="passwordform"><div class="field"><label>Mot de passe actuel</label><input name="old" type="password" required></div><div class="field"><label>Nouveau mot de passe</label><input name="next" type="password" minlength="4" required></div><div class="actions"><button class="btn">Modifier</button></div></form></section>`,'Paramètres');
-}
-
-function go(p){page=p;modal='';render()}
-function render(){
-  if(!user()) return auth();
-  ({dashboard,transactions,budgets,statistics,profile,settings})[page]();
-}
-
-function openTrans(tid){
-  let t=userTransactions().find(x=>x.id===tid)||{date:today(),type:'depense',category:'Alimentation'};
-  modal=`<div class="modal"><form class="modalbox" id="transform"><div class="modalhead"><h2>${tid?'Modifier':'Ajouter'} une transaction</h2><button type="button" class="link" onclick="closeModal()">Fermer</button></div><input type="hidden" name="id" value="${t.id||''}"><div class="formgrid"><div class="field"><label>Libellé</label><input name="label" value="${esc(t.label)}" required></div><div class="field"><label>Montant (FCFA)</label><input name="amount" type="number" min="1" value="${t.amount||''}" required></div><div class="field"><label>Type</label><select name="type"><option value="depense" ${t.type==='depense'?'selected':''}>Dépense</option><option value="revenu" ${t.type==='revenu'?'selected':''}>Revenu</option></select></div><div class="field"><label>Catégorie</label><select name="category">${CATS.map(c=>`<option ${c===t.category?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Date</label><input name="date" type="date" value="${t.date}" required></div><div class="field full"><label>Description (facultative)</label><textarea name="description">${esc(t.description)}</textarea></div></div><div class="actions"><button type="button" class="btn gray" onclick="closeModal()">Annuler</button><button class="btn">Enregistrer</button></div></form></div>`;
-  render();
-}
-
-function openBudget(bid){
-  let b=userBudgets().find(x=>x.id===bid)||{name:'Budget mensuel'};
-  modal=`<div class="modal"><form class="modalbox" id="budgetform"><div class="modalhead"><h2>${bid?'Modifier':'Créer'} un budget</h2><button type="button" class="link" onclick="closeModal()">Fermer</button></div><input type="hidden" name="id" value="${b.id||''}"><div class="field"><label>Nom</label><input name="name" value="${esc(b.name)}" required></div><div class="field"><label>Limite de dépenses (FCFA)</label><input name="limit" type="number" min="1" value="${b.limit||''}" required></div><div class="actions"><button type="button" class="btn gray" onclick="closeModal()">Annuler</button><button class="btn">Enregistrer</button></div></form></div>`;
-  render();
-}
-
-function closeModal(){modal='';render()}
-
-function deleteTrans(i){
-  if(confirm('Supprimer cette transaction ?')){
-    user().transactions=userTransactions().filter(x=>x.id!==i);
-    save();
-    notify('Transaction supprimée.');
-    render();
-  }
-}
-
-function deleteBudget(i){
-  if(confirm('Supprimer ce budget ?')){
-    user().budgets=userBudgets().filter(x=>x.id!==i);
-    save();
-    notify('Budget supprimé.');
-    render();
-  }
-}
-
-function logout(){
-  db.current=null;
-  save();
-  render();
-}
-
-document.addEventListener('submit',e=>{
-  e.preventDefault();
-  let f=Object.fromEntries(new FormData(e.target));
-
-  if(e.target.id==='authform'){
-    let login=$('.auth-box').classList.contains('login');
-
-    if(login){
-      let u=db.users.find(x=>x.email===f.email&&x.password===f.password);
-      if(!u) return alert('E-mail ou mot de passe incorrect.');
-      db.current=u.id;
-    }else{
-      if(db.users.some(x=>x.email===f.email)) return alert('Cette adresse e-mail est déjà utilisée.');
-      let u={id:id(),name:f.name,email:f.email,password:f.password,transactions:[],budgets:[]};
-      db.users.push(u);
-      db.current=u.id;
-    }
-
-    save();
-    notify(login?'Connexion réussie.':'Compte créé.');
-    render();
-    return;
-  }
-
-  if(e.target.id==='quickTransaction'){
-    user().transactions.push({
-      id:id(),
-      label:f.label,
-      amount:+f.amount,
-      type:f.type,
-      category:f.category,
-      date:today(),
-      description:''
-    });
-    save();
-    notify('Transaction ajoutée.');
-    render();
-    return;
-  }
-
-  if(e.target.id==='transform'){
-    f.amount=+f.amount;
-    let list=userTransactions(),i=list.findIndex(x=>x.id===f.id);
-    if(i<0) list.push({...f,id:id()});
-    else list[i]=f;
-    save();
-    modal='';
-    notify('Transaction enregistrée.');
-    render();
-    return;
-  }
-
-  if(e.target.id==='budgetform'){
-    f.limit=+f.limit;
-    let list=userBudgets(),i=list.findIndex(x=>x.id===f.id);
-    if(i<0) list.push({...f,id:id()});
-    else list[i]=f;
-    save();
-    modal='';
-    notify('Budget enregistré.');
-    render();
-    return;
-  }
-
-  if(e.target.id==='profileform'){
-    let u=user(),file=$('#photo').files[0],update=()=>{
-      Object.assign(u,f);
-      save();
-      notify('Profil mis à jour partout.');
-      render();
-    };
-    if(file){
-      let r=new FileReader;
-      r.onload=()=>{
-        u.photo=r.result;
-        update();
-      };
-      r.readAsDataURL(file);
-    }else update();
-    return;
-  }
-
-  if(e.target.id==='passwordform'){
-    let u=user();
-    if(u.password!==f.old) return alert('Mot de passe actuel incorrect.');
-    u.password=f.next;
-    save();
-    e.target.reset();
-    notify('Mot de passe modifié.');
-  }
-});
-
-render();
-</script>
-</body>
-</html>
+const KEY='budgetflow-simple-v1', CATS=['Alimentation','Transport','Logement','Éducation','Santé','Loisirs','Shopping','Abonnements','Salaire','Autres'], COLORS={Alimentation:'#6d8fff',Transport:'#a78bfa',Logement:'#4ade80',Éducation:'#34d399',Santé:'#fbbf24',Loisirs:'#f472b6',Shopping:'#fb923c',Abonnements:'#22d3ee',Salaire:'#4ade80',Autres:'#94a3b8'}, ICONS={Alimentation:'🛒',Transport:'🚗',Logement:'🏠',Éducation:'📚',Santé:'🏥',Loisirs:'🎉',Shopping:'🛍️',Abonnements:'🔁',Salaire:'💼',Autres:'📦'};
+let db=JSON.parse(localStorage.getItem(KEY)||'{"users":[],"current":null,"transactions":[],"budgets":[]}'), page='dashboard', modal='';
+const $=s=>document.querySelector(s), id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2), save=()=>localStorage.setItem(KEY,JSON.stringify(db)), user=()=>db.users.find(x=>x.id===db.current), money=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA', esc=s=>String(s||'').replace(/[&<>'"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[x])), today=()=>new Date().toISOString().slice(0,10);
+function notify(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2300)}
+function demo(){db.transactions=[['Salaire','revenu','Salaire','2026-08-01',450000],['Loyer','depense','Logement','2026-08-02',85000],['Courses','depense','Alimentation','2026-08-03',32000],['Carburant','depense','Transport','2026-08-05',15000],['Médicaments','depense','Santé','2026-08-07',8500],['Restaurant','depense','Loisirs','2026-08-10',12000],['Internet','depense','Abonnements','2026-08-12',10000]].map(x=>({id:id(),label:x[0],type:x[1],category:x[2],date:x[3],amount:x[4],description:''}));db.budgets=[{id:id(),name:'Budget mensuel',limit:500000}]}
+function auth(){$('#app').innerHTML=`<main class="auth"><section class="auth-box"><h1 class="logo">BudgetFlow</h1><p class="muted">Votre gestionnaire de dépenses, simple et local.</p><form id="authform"><div class="field signup"><label>Nom complet</label><input name="name" required></div><div class="field"><label>E-mail</label><input type="email" name="email" required></div><div class="field"><label>Mot de passe</label><input type="password" name="password" minlength="4" required></div><button class="btn full">Créer mon compte</button></form><p class="muted" id="switch">Déjà inscrit ? <button class="link" onclick="toggleAuth()">Se connecter</button></p></section></main>`}
+function toggleAuth(){let login=$('.auth-box').classList.toggle('login');$('.signup').style.display=login?'none':'';$('[name=name]').required=!login;$('.btn.full').textContent=login?'Se connecter':'Créer mon compte';$('#switch').innerHTML=login?'Pas encore de compte ? <button class="link" onclick="toggleAuth()">Créer un compte</button>':'Déjà inscrit ? <button class="link" onclick="toggleAuth()">Se connecter</button>'}
+function stats(){let income=0,spending=0;db.transactions.forEach(t=>t.type==='revenu'?income+=+t.amount:spending+=+t.amount);return{income,spending,balance:income-spending,limit:db.budgets.reduce((a,b)=>a+(+b.limit),0)}}
+function nav(){return [['dashboard','▦','Tableau de bord'],['transactions','▤','Transactions'],['budgets','◎','Budget'],['statistics','↗','Statistiques'],['profile','◉','Profil'],['settings','⚙','Paramètres']].map(x=>`<button class="${page===x[0]?'active':''}" onclick="go('${x[0]}')">${x[1]} &nbsp;${x[2]}</button>`).join('')}
+function shell(content,title){let u=user(),pic=u.photo?`<img class="avatar" src="${u.photo}">`:`<span class="avatar">${esc(u.name[0].toUpperCase())}</span>`;$('#app').innerHTML=`<div class="app"><aside class="sidebar"><h1 class="logo">BudgetFlow</h1><nav class="menu">${nav()}<button class="logout" onclick="logout()">↪ &nbsp;Déconnexion</button></nav></aside><main class="main"><header class="top"><div><h1>${title}</h1><p class="muted">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><div class="user">${pic}<span>${esc(u.name)}</span></div></header>${content}</main></div>${modal}`}
+function rows(list,actions=false){return list.map(t=>`<tr><td>${new Date(t.date+'T12:00').toLocaleDateString('fr-FR')}</td><td><b>${esc(t.label)}</b><br><small class="muted">${esc(t.description)}</small></td><td><span class="badge" style="background:${COLORS[t.category]}22;color:${COLORS[t.category]}">${ICONS[t.category]} ${t.category}</span></td><td class="${t.type==='revenu'?'income':'expense'}">${t.type==='revenu'?'+':'−'} ${money(t.amount)}</td>${actions?`<td><button class="btn gray" onclick="openTrans('${t.id}')">Modifier</button> <button class="btn red" onclick="deleteTrans('${t.id}')">Supprimer</button></td>`:''}</tr>`).join('')||'<tr><td colspan="5" class="empty">Aucune transaction.</td></tr>'}
+function categoryTotals(){return db.transactions.filter(t=>t.type==='depense').reduce((o,t)=>(o[t.category]=(o[t.category]||0)+(+t.amount),o),{})}
+function bar(){let months=[],d=new Date();for(let i=5;i>=0;i--){let x=new Date(d.getFullYear(),d.getMonth()-i,1),key=x.toISOString().slice(0,7);months.push([key,x.toLocaleDateString('fr-FR',{month:'short'})])}let vs=months.map(x=>db.transactions.filter(t=>t.type==='depense'&&t.date.startsWith(x[0])).reduce((n,t)=>n+(+t.amount),0)),max=Math.max(...vs,1);return `<div class="chart">${months.map((m,i)=>`<div><i title="${money(vs[i])}" style="height:${Math.max(4,vs[i]/max*100)}%"></i><small>${m[1]}</small></div>`).join('')}</div>`}
+function categoriesChart(){let a=categoryTotals(),tot=Object.values(a).reduce((x,y)=>x+y,0)||1;return `<div class="cats">${Object.entries(a).sort((x,y)=>y[1]-x[1]).map(([c,v])=>`<div><span>${ICONS[c]} ${c}</span><i style="width:${v/tot*100}%;background:${COLORS[c]}"></i><b>${Math.round(v/tot*100)}%</b></div>`).join('')||'<p class="empty">Pas encore de dépenses.</p>'}</div>`}
+function dashboard(){let s=stats(),recent=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);shell(`<section class="grid kpis"><article class="card kpi"><span class="label">Budget total</span><div class="value">${money(s.limit)}</div></article><article class="card kpi red"><span class="label">Dépenses</span><div class="value">${money(s.spending)}</div></article><article class="card kpi green"><span class="label">Revenus</span><div class="value">${money(s.income)}</div></article><article class="card kpi yellow"><span class="label">Solde disponible</span><div class="value">${money(s.balance)}</div></article><article class="card kpi"><span class="label">Budget restant</span><div class="value">${money(Math.max(0,s.limit-s.spending))}</div></article></section><section class="grid two"><article class="card"><h2>Dépenses dans le temps</h2>${bar()}</article><article class="card"><h2>Dépenses par catégorie</h2>${categoriesChart()}</article></section><article class="card"><h2>Dernières transactions</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th></tr></thead><tbody>${rows(recent)}</tbody></table></div></article>`,'Bonjour '+esc(user().name)+' 👋')}
+function transactions(){shell(`<div class="toolbar"><input id="search" oninput="filterTrans()" placeholder="Rechercher…"><select id="catfilter" onchange="filterTrans()"><option value="">Toutes catégories</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><select id="sort" onchange="filterTrans()"><option value="date">Trier par date</option><option value="amount">Trier par montant</option></select><button class="btn" onclick="openTrans()">+ Ajouter</button></div><article class="card"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th><th></th></tr></thead><tbody id="transbody">${rows([...db.transactions].sort((a,b)=>b.date.localeCompare(a.date)),true)}</tbody></table></div></article>`,'Transactions')}
+function filterTrans(){let q=$('#search').value.toLowerCase(),c=$('#catfilter').value,sort=$('#sort').value,arr=db.transactions.filter(t=>t.label.toLowerCase().includes(q)&&(!c||t.category===c));arr.sort((a,b)=>sort==='amount'?b.amount-a.amount:b.date.localeCompare(a.date));$('#transbody').innerHTML=rows(arr,true)}
+function budgets(){let s=stats();shell(`<div class="toolbar"><span></span><button class="btn" onclick="openBudget()">+ Créer un budget</button></div><section class="grid two"><article class="card"><h2>Vue d’ensemble</h2><div class="value">${money(s.limit)}</div><p class="muted">Limite totale définie</p><p>Dépenses : <b>${money(s.spending)}</b></p></article><article class="card"><h2>Suivi des budgets</h2>${db.budgets.map(b=>{let p=s.spending/b.limit*100;return `<div class="budget"><div class="budgethead"><b>${esc(b.name)}</b><span>${money(s.spending)} / ${money(b.limit)}</span></div><div class="progress"><i style="width:${Math.min(100,p)}%;background:${p>100?'var(--red)':p>=80?'var(--yellow)':'var(--blue)'}"></i></div><small class="muted">${p.toFixed(0)}% utilisé · ${money(Math.max(0,b.limit-s.spending))} restant</small><div class="actions"><button class="link" onclick="openBudget('${b.id}')">Modifier</button><button class="link" onclick="deleteBudget('${b.id}')">Supprimer</button></div></div>`}).join('')||'<p class="empty">Aucun budget défini.</p>'}</article></section>`,'Mes budgets')}
+function statistics(){let s=stats(),a=categoryTotals();shell(`<section class="grid kpis"><article class="card kpi green"><span class="label">Revenus</span><div class="value">${money(s.income)}</div></article><article class="card kpi red"><span class="label">Dépenses</span><div class="value">${money(s.spending)}</div></article><article class="card kpi yellow"><span class="label">Budget utilisé</span><div class="value">${s.limit?(s.spending/s.limit*100).toFixed(1):0}%</div></article></section><section class="grid two"><article class="card"><h2>Évolution des dépenses</h2>${bar()}</article><article class="card"><h2>Répartition par catégorie</h2>${categoriesChart()}</article></section><article class="card"><h2>Catégories les plus dépensières</h2><table><thead><tr><th>Catégorie</th><th>Total</th><th>Part</th></tr></thead><tbody>${Object.entries(a).sort((x,y)=>y[1]-x[1]).map(([c,v])=>`<tr><td>${ICONS[c]} ${c}</td><td class="expense">${money(v)}</td><td>${(v/(s.spending||1)*100).toFixed(1)}%</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Aucune donnée.</td></tr>'}</tbody></table></article>`,'Statistiques financières')}
+function profile(){let u=user();shell(`<section class="card" style="max-width:680px"><h2>Informations personnelles</h2><form id="profileform" class="formgrid"><div class="field full"><label>Photo de profil</label><input type="file" id="photo" accept="image/*"></div><div class="field"><label>Nom</label><input name="name" value="${esc(u.name)}" required></div><div class="field"><label>E-mail</label><input name="email" type="email" value="${esc(u.email)}" required></div><div class="field"><label>Téléphone</label><input name="phone" value="${esc(u.phone||'')}"></div><div class="field"><label>Date de naissance</label><input name="birth" type="date" value="${esc(u.birth||'')}"></div><div class="actions full"><button class="btn">Enregistrer</button></div></form></section>`,'Mon profil')}
+function settings(){shell(`<section class="card" style="max-width:680px"><h2>Modifier le mot de passe</h2><form id="passwordform"><div class="field"><label>Mot de passe actuel</label><input name="old" type="password" required></div><div class="field"><label>Nouveau mot de passe</label><input name="next" type="password" minlength="4" required></div><div class="actions"><button class="btn">Modifier</button></div></form></section>`,'Paramètres')}
+function go(p){page=p;modal='';render()}function render(){if(!user())return auth();({dashboard,transactions,budgets,statistics,profile,settings})[page]()}
+function openTrans(tid){let t=db.transactions.find(x=>x.id===tid)||{date:today(),type:'depense',category:'Alimentation'};modal=`<div class="modal"><form class="modalbox" id="transform"><div class="modalhead"><h2>${tid?'Modifier':'Ajouter'} une transaction</h2><button type="button" class="link" onclick="closeModal()">Fermer</button></div><input type="hidden" name="id" value="${t.id||''}"><div class="formgrid"><div class="field"><label>Libellé</label><input name="label" value="${esc(t.label)}" required></div><div class="field"><label>Montant (FCFA)</label><input name="amount" type="number" min="1" value="${t.amount||''}" required></div><div class="field"><label>Type</label><select name="type"><option value="depense" ${t.type==='depense'?'selected':''}>Dépense</option><option value="revenu" ${t.type==='revenu'?'selected':''}>Revenu</option></select></div><div class="field"><label>Catégorie</label><select name="category">${CATS.map(c=>`<option ${c===t.category?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Date</label><input name="date" type="date" value="${t.date}" required></div><div class="field full"><label>Description (facultative)</label><textarea name="description">${esc(t.description)}</textarea></div></div><div class="actions"><button type="button" class="btn gray" onclick="closeModal()">Annuler</button><button class="btn">Enregistrer</button></div></form></div>`;render()}
+function openBudget(bid){let b=db.budgets.find(x=>x.id===bid)||{name:'Budget mensuel'};modal=`<div class="modal"><form class="modalbox" id="budgetform"><div class="modalhead"><h2>${bid?'Modifier':'Créer'} un budget</h2><button type="button" class="link" onclick="closeModal()">Fermer</button></div><input type="hidden" name="id" value="${b.id||''}"><div class="field"><label>Nom</label><input name="name" value="${esc(b.name)}" required></div><div class="field"><label>Limite de dépenses (FCFA)</label><input name="limit" type="number" min="1" value="${b.limit||''}" required></div><div class="actions"><button type="button" class="btn gray" onclick="closeModal()">Annuler</button><button class="btn">Enregistrer</button></div></form></div>`;render()}
+function closeModal(){modal='';render()}function deleteTrans(i){if(confirm('Supprimer cette transaction ?')){db.transactions=db.transactions.filter(x=>x.id!==i);save();notify('Transaction supprimée.');render()}}function deleteBudget(i){if(confirm('Supprimer ce budget ?')){db.budgets=db.budgets.filter(x=>x.id!==i);save();notify('Budget supprimé.');render()}}function logout(){db.current=null;save();render()}
+document.addEventListener('submit',e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));if(e.target.id==='authform'){let login=$('.auth-box').classList.contains('login');if(login){let u=db.users.find(x=>x.email===f.email&&x.password===f.password);if(!u)return alert('E-mail ou mot de passe incorrect.');db.current=u.id}else{if(db.users.some(x=>x.email===f.email))return alert('Cette adresse e-mail est déjà utilisée.');let u={id:id(),name:f.name,email:f.email,password:f.password};db.users.push(u);db.current=u.id;demo()}save();notify(login?'Connexion réussie.':'Compte créé.');render()}if(e.target.id==='transform'){f.amount=+f.amount;let i=db.transactions.findIndex(x=>x.id===f.id);if(i<0)db.transactions.push({...f,id:id()});else db.transactions[i]=f;save();modal='';notify('Transaction enregistrée.');render()}if(e.target.id==='budgetform'){f.limit=+f.limit;let i=db.budgets.findIndex(x=>x.id===f.id);if(i<0)db.budgets.push({...f,id:id()});else db.budgets[i]=f;save();modal='';notify('Budget enregistré.');render()}if(e.target.id==='profileform'){let u=user(),file=$('#photo').files[0],update=()=>{Object.assign(u,f);save();notify('Profil mis à jour partout.');render()};if(file){let r=new FileReader;r.onload=()=>{u.photo=r.result;update()};r.readAsDataURL(file)}else update()}if(e.target.id==='passwordform'){let u=user();if(u.password!==f.old)return alert('Mot de passe actuel incorrect.');u.password=f.next;save();e.target.reset();notify('Mot de passe modifié.')}});render();
+</script></body></html>
